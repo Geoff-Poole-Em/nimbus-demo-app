@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acme Widgets — powered by Nimbus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark">AW</span>
+    <span class="brand__name">Acme Widgets</span>
+  </div>
+  <nav id="nav-actions"></nav>
+</header>
+
+<main class="content">
+
+  <div id="state-loading" class="panel">
+    <p class="muted">Checking your session…</p>
+  </div>
+
+  <div id="state-logged-out" class="panel" hidden>
+    <span class="eyebrow">Demo application</span>
+    <h1>Welcome to Acme Widgets</h1>
+    <p class="lede">
+      This app has no login form, no password field, and no user database of its
+      own. Every bit of authentication here is handled by a separate
+      <strong>Nimbus</strong> instance — this app only ever asks Nimbus "is this
+      person logged in, and who are they?"
+    </p>
+    <div class="actions">
+      <button id="btn-login" class="btn btn-primary">Log in</button>
+      <button id="btn-register" class="btn btn-secondary">Create an account</button>
+    </div>
+    <p class="fineprint">You'll be redirected to Nimbus to sign in, then sent right back here.</p>
+  </div>
+
+  <div id="state-logged-in" class="panel" hidden>
+    <span class="eyebrow">Signed in via Nimbus</span>
+    <h1>Welcome back, <span id="user-name">—</span></h1>
+    <p class="lede">
+      You're signed in as <strong id="user-email">—</strong>. This page fetched
+      that information from Acme Widgets' own backend, which in turn verified
+      your token against Nimbus — Acme Widgets never saw your password.
+    </p>
+    <div class="info-card">
+      <div class="info-card__row"><span>Role (from Nimbus)</span><strong id="user-role">—</strong></div>
+      <div class="info-card__row"><span>Verified via</span><strong>GET /api/auth/verify</strong></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>Acme Widgets is a demo app — nothing here is real.</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
